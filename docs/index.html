@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#152e46">
+<title>Sell Now or Wait? Move Timing Planner | Chicago Luxe Group</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Compare two closing dates for a Chicago or North Shore home. Estimate what your spring sale needs to bring, test your own costs and download the free worksheet.">
+<style>:root{color-scheme:light;--ink:#152e46;--soft:#475967;--teal:#125551;--line:#c7c9bc;--bg:#f7f6ef;--card:#fffef8;--brass:#ad813a;--serif:Georgia,"Times New Roman",serif;--sans:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+button,input{font:inherit}button,a{touch-action:manipulation}a{color:var(--teal);text-underline-offset:3px}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,#result:focus-visible{outline:3px solid #ae6214;outline-offset:3px}
+.brand{background:var(--ink);color:#fff;border-bottom:3px solid #c9a86e}.brand-in,main{max-width:1200px;margin:auto;padding:0 clamp(16px,4vw,58px)}.brand-in{display:flex;align-items:center;justify-content:space-between;padding-block:13px;gap:10px}.brand-name{font-weight:700}.brand-name span,.area{font-size:.8rem;font-weight:400;color:#e1e6e9}.brand-name span{margin-left:7px}.area{letter-spacing:.055em}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:36px;padding:46px 0 30px;border-bottom:1px solid var(--line)}.eyebrow,.cue,.result-kicker{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}.eyebrow{color:var(--teal);margin:0 0 10px}.eyebrow:before{content:"";display:inline-block;width:30px;height:2px;background:var(--brass);vertical-align:middle;margin-right:10px}h1{font:normal clamp(2.65rem,5.2vw,4.5rem)/1.03 var(--serif);letter-spacing:-.05em;margin:0}h1 em{font-weight:400;color:var(--teal)}.lead{font-size:1.04rem;color:var(--soft);max-width:58ch;margin:13px 0 0}
+.tools{display:grid;min-width:max-content;gap:4px}.tools a,.tools button,.jump{min-height:44px;padding:9px 14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;font-size:.92rem;font-weight:650;border-radius:5px}.tools .paper{background:var(--ink);color:white;text-decoration:none}.paper span{font-size:1.15em}.tools button{border:0;background:transparent;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.mode-bar{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;padding:22px 0 23px;border-bottom:1px solid var(--line)}.mode-bar h2{font-weight:650;font-size:.86rem;color:var(--soft);margin:0 0 7px}.switch{display:flex;gap:3px;background:#e7eae3;border-radius:7px;padding:3px}.switch button{border:0;border-radius:5px;min-height:44px;color:var(--ink);background:transparent;font-size:.96rem;font-weight:630;padding:8px clamp(10px,1.6vw,22px)}.switch button[aria-pressed=true]{background:var(--teal);color:white}.secondary button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #152e4620}
+.layout{display:grid;grid-template-columns:minmax(0,1.47fr) minmax(280px,1fr);align-items:start;gap:clamp(20px,3.6vw,52px);padding:27px 0 15px}
+.cue{color:var(--teal)}#start p{margin:6px 0 14px;color:var(--soft);max-width:64ch}.jump{display:none}.group{border-bottom:1px solid var(--line);padding:13px 0 18px}.group h2,.sources h2{font:normal 1.65rem/1.12 var(--serif);margin:0 0 6px;letter-spacing:-.025em}.note,.sources p{color:var(--soft);font-size:.9rem;margin:0 0 10px}.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,34%);gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #dedfd6}.field:last-child{border:0}.field label{font-size:.95rem;line-height:1.3}.field small{display:block;font-size:.77rem;color:var(--soft);margin-top:3px}.amount{display:flex;align-items:center;background:var(--card);border:1px solid #a5b0aa;border-radius:5px;padding-left:9px;gap:4px}.amount span{font-size:.85rem;color:var(--soft)}.amount input{padding:7px;min-height:44px;width:100%;min-width:0;border:0;border-radius:5px;color:var(--ink);text-align:right;background:transparent}.amount:focus-within{border-color:var(--teal)}.amount:has([aria-invalid=true]){border:2px solid #9b402f}.field-error{grid-column:1/-1;color:#873527;font-size:.84rem}.field-error:empty{display:none}
+#result{scroll-margin:14px}.result-card{background:#133e43;color:#fff;border-radius:8px;padding:clamp(19px,2.5vw,33px);border-top:4px solid #cba86b}.result-kicker{color:#e3c791;margin:0 0 19px}.result-card h2{font:normal 1.55rem/1.12 var(--serif);margin:0;color:#fff}.result-card #hero-number{font:normal clamp(2.25rem,4vw,3.6rem)/1.11 var(--serif);letter-spacing:-.04em;margin:7px 0 8px;overflow-wrap:anywhere}.result-detail{font-size:.94rem;margin:0;color:#e2eeeb}.result-card dl{margin:19px 0 0}.result-card dl:empty{display:none}.result-card dl div{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #427071;gap:12px;padding:8px 0;font-size:.9rem}.result-card dd{margin:0;text-align:right;font-weight:660;white-space:nowrap}.sources{padding:21px 4px}.sources h2{font-size:1.3rem}.sources ul{padding-left:18px;font-size:.85rem;margin:5px 0}.sources li{margin:6px 0}
+footer{display:flex;justify-content:space-between;gap:20px;border-top:2px solid var(--brass);padding:14px 0 26px;color:var(--soft);font-size:.85rem}footer p{margin:0}footer a{font-weight:650}
+@media(max-width:750px){.mast{flex-wrap:wrap;gap:14px;padding:28px 0 18px}.tools{display:flex;min-width:0;flex-wrap:wrap}.tools a,.tools button{padding-inline:8px}.layout{display:block}.jump{display:inline-flex;margin:0 0 6px;padding-left:0}.sources{padding-inline:0}#result{margin-top:18px}.mode-bar{gap:13px}.area{display:none}.brand-name span{margin-left:4px}.switch button{font-size:.92rem}footer{flex-wrap:wrap}.layout{padding-top:18px}.result-card #hero-number{font-size:3rem}}
+@media(max-width:395px){.brand-name span{display:block;margin:0}.field{grid-template-columns:minmax(0,1fr) 103px}.mast{gap:10px}.tools a,.tools button{font-size:.85rem}.switch button{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:letter;margin:.55in}
+@media print{body{color:#101f29;background:white;font-size:10pt}.brand-in,main{padding:0}.brand{background:white;color:black;border-bottom:1px solid #333}.brand-in{padding-bottom:4px}.brand-name span,.area{color:#333}.mast{padding:7px 0}.eyebrow,.lead,.tools,.mode-bar,.jump,.sources,.field-error,.cue,footer p:nth-child(2){display:none!important}h1{font-size:24pt}h1 em{color:#111}.layout{display:flex;flex-direction:column;gap:0;padding:0}.layout aside{order:-1;width:100%;margin:8px 0}#result{margin:6px 0}.result-card{background:white;color:black;border:1px solid #777;padding:9px;break-inside:avoid}.result-card h2,.result-kicker,.result-detail{color:#111}.result-kicker{margin:0 0 2px}.result-card h2{font-size:13pt}.result-card #hero-number{font-size:21pt;margin:1px 0}.result-card dl{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:4px 0 0}.result-card dl div{font-size:9pt;padding:2px 0;border-color:#bbb}.inputs{width:100%}#start p,.note{font-size:9pt;margin:2px 0}.group{padding:6px 0;break-inside:avoid}.group h2{font-size:15pt}.field{padding:2px 0;gap:5px}.field label{font-size:10pt}.field small{font-size:8pt}.amount{border:0;justify-content:flex-end;gap:2px}.amount input{min-height:0;padding:0;font-size:10pt;width:95px}.field input::placeholder{color:transparent}footer{padding:5px 0;font-size:8pt;margin-top:5px}}
+
+
+.reading-actions {display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding:4px 0 12px}
+.reading-actions button,.reading-actions a {font:inherit;font-size:.91rem;font-weight:650;color:var(--teal);
+  display:inline-flex;align-items:center;min-height:44px}
+.reading-actions button {border:1px solid var(--line);border-radius:5px;background:var(--card);padding:6px 12px}
+@media print {.reading-actions,.value-jump {display:none!important}}
+.value-jump {display:inline-block;margin:10px 0 0;font-size:.93rem;font-weight:650}
+#home-value {scroll-margin-top:16px;border-bottom:1px solid var(--line)}
+.value-links {display:flex;flex-wrap:wrap;gap:10px 23px}
+.value-links a {display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.payment-panel {margin-top:14px;padding:14px 17px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.payment-panel summary {cursor:pointer;font-weight:650}
+.payment-panel .note {margin:8px 0}
+.payment-panel .field {grid-template-columns:minmax(0,1fr) minmax(100px,38%)}
+.payment-panel .field input {text-align:right;width:100%;min-width:0;border:1px solid #a5b0aa;border-radius:5px;padding:6px;color:var(--ink);background:white}
+#payment-result {overflow-wrap:anywhere}
+@media print {.payment-panel {font-size:9pt;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="brand"><div class="brand-in"><div class="brand-name">Chicago Luxe Group <span>powered by Real Broker, LLC</span></div><span class="area">Cook County, Illinois</span></div></header>
+<main>
+<div class="mast">
+  <div><p class="eyebrow">Chicago &amp; the North Shore</p><h1>Sell This Winter or <em>Wait Until Spring?</em></h1><p class="lead">Compare two possible closing dates. See how much more your spring sale would need to bring after the cost of waiting.</p><a class="value-jump" href="#home-value">How to estimate your home’s value ↓</a></div>
+  <nav class="tools" aria-label="Worksheet and home value"><a class="paper" id="worksheet" download="Move-Timing-Worksheet.pdf" href="Move-Timing-Worksheet.pdf">Download the free worksheet <span aria-hidden="true">↓</span></a><a id="value-request" href="https://michaeldigiovanni.com/seller-home-value-plan">Request a home value estimate</a></nav>
+</div>
+<div class="mode-bar"><div><h2 id="move-label">Which move are you making?</h2><div class="switch" role="group" aria-labelledby="move-label"><button id="mode-seller" data-mode="seller" aria-pressed="true">Selling</button><button id="mode-buyer" data-mode="buyer" aria-pressed="false">Buying</button><button id="mode-both" data-mode="both" aria-pressed="false">Selling &amp; buying</button></div></div>
+<div><h2 id="data-label">Choose your numbers</h2><div class="switch secondary" role="group" aria-labelledby="data-label"><button id="dataset-example" data-set="example" aria-pressed="true">Worked example</button><button id="dataset-personal" data-set="personal" aria-pressed="false">My numbers</button></div></div></div>
+<div class="layout">
+<section class="inputs" aria-label="Comparison inputs"><div id="start"><span class="cue" id="cue">Follow along at 3:03</span><p id="instructions"></p></div><a class="jump" href="#result">See my result ↓</a><div id="inputs"></div></section>
+<aside id="result" tabindex="-1"><div class="result-card" role="status" aria-live="polite" aria-atomic="true"><p class="result-kicker" id="result-mode"></p><h2 id="hero-label"></h2><div id="hero-number"></div><p class="result-detail" id="hero-detail"></p><dl id="result-lines"></dl></div>
+<details id="payment-panel" class="payment-panel" hidden>
+  <summary>Compare monthly mortgage payments</summary>
+  <p class="note">Use your two purchase prices above. This estimates monthly principal and interest on fixed-rate loans. Taxes, insurance, mortgage insurance and association dues are separate.</p>
+  <p id="payment-example-note" class="note">The example rates and down payments are hypothetical.</p>
+  <div class="field"><label for="loan-years">Loan term for both (years)</label><input id="loan-years" type="number" min="1" max="50" step="1" inputmode="numeric" autocomplete="off"></div>
+  <div class="field"><label for="now-down">Down payment now ($)</label><input id="now-down" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></div>
+  <div class="field"><label for="now-rate">Fixed interest rate now (%)</label><input id="now-rate" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off"></div>
+  <div class="field"><label for="later-down">Down payment later ($)</label><input id="later-down" type="number" min="0" step="any" inputmode="decimal" autocomplete="off"></div>
+  <div class="field"><label for="later-rate">Fixed interest rate later (%)</label><input id="later-rate" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off"></div>
+  <p id="payment-result" class="note" role="status"></p>
+  <p class="note">These payments are shown separately from the comparison above. Use your lender’s Loan Estimates to compare cash to close, the total monthly payment and longer-term financing costs.</p>
+</details>
+
+<div class="sources"><h2>Where to find your numbers</h2><p>Use your mortgage statement, county tax bill, insurance renewal and written closing estimates for both dates.</p><ul><li><a href="https://www.cookcountytreasurer.com/setsearchparameters.aspx" target="_blank" rel="noopener noreferrer">Find your Cook County tax bill</a></li><li><a href="https://www.consumerfinance.gov/ask-cfpb/on-a-mortgage-whats-the-difference-between-my-principal-and-interest-payment-and-my-total-monthly-payment-en-1941/" target="_blank" rel="noopener noreferrer">Identify interest on your mortgage payment</a></li><li><a href="https://www.consumerfinance.gov/owning-a-home/loan-estimate/" target="_blank" rel="noopener noreferrer">Read a lender’s Loan Estimate</a></li></ul></div></aside>
+</div>
+<nav class="reading-actions" aria-label="Print and video">
+  <button id="print" type="button">Print my comparison</button>
+  <a href="https://www.youtube.com/@ChicagoLuxeGroup">Chicago Luxe Group on YouTube</a>
+</nav>
+<section id="home-value" class="sources" aria-labelledby="home-value-title">
+  <h2 id="home-value-title">How to estimate your home’s value</h2>
+  <p>Look up your address to get a starting estimate where available. Then check recent nearby closed sales of the same property type. Look for homes similar in size, condition and features. For a condo, start with recent sales in the same building or a similar building.</p>
+  <p>Enter a realistic earlier sale price under <strong>My numbers</strong>. Try a lower and higher price to see how the decision changes. The calculator works without an address, account or contact details.</p>
+  <div class="value-links">
+    <a href="https://www.redfin.com/what-is-my-home-worth" target="_blank" rel="noopener noreferrer">Look up an online estimate on Redfin ↗</a>
+    <a href="https://michaeldigiovanni.com/seller-home-value-plan" target="_blank" rel="noopener noreferrer">Request a personalized plan from Michael ↗</a>
+  </div>
+  <p>Michael’s page starts with your address so he can review your property and follow up with a value range and estimated net proceeds.</p>
+</section>
+<section class="sources"><h2>Check both closing statements</h2><p>Use the tax obligation for the extra days you own the home. Match the bill with any tax credit at closing. Your escrow balance may be refunded or applied to payoff. Compare interim payments and both payoff estimates through the spring date. If the next purchase overlaps your sale, price the overlap once on the actual calendar.</p>
+<ul><li><a href="https://www.oakparkrealtors.org/wp-content/uploads/2025/01/8.0-Contract.pdf#page=4">Multi-Board 8.0, §12 | Tax prorations and confirmed assessments</a></li><li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/">CFPB | Payoff for a specific date</a></li><li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1024/34/#b">CFPB, Regulation X | Escrow at payoff</a></li></ul>
+<p>For general information. Confirm tax and legal details with a tax consultant, attorney or CPA.</p></section>
+<footer><p><strong>Michael Di Giovanni</strong> · Skokie native<br>Helping buyers and sellers across Chicago and the North Shore<br>Chicago Luxe Group powered by Real Broker, LLC</p><p>Want to compare two dates for your move?<br><a href="tel:+17735832274">Call or text 773-583-2274</a></p></footer>
+</main><noscript>Open the blank worksheet above to work on paper, or enable JavaScript to use the interactive calculator.</noscript>
+<script>/* Economic differences between two closing dates. Amounts remain unrounded. */
+(function () {
+  "use strict";
+
+  function amounts(inputs, fields) {
+    for (const field of fields) {
+      const value = inputs?.[field];
+      if (!Number.isFinite(value) || value < 0) {
+        throw new RangeError(field + " requires a finite, nonnegative number.");
+      }
+    }
+    return inputs;
+  }
+
+  function results(values) {
+    for (const [field, value] of Object.entries(values)) {
+      if (value !== null && !Number.isFinite(value)) {
+        throw new RangeError(field + " exceeds the supported numeric range.");
+      }
+      if (Object.is(value, -0)) values[field] = 0;
+    }
+    return values;
+  }
+
+  function seller(inputs) {
+    const s = amounts(inputs, [
+      "winterPrice", "months", "monthlyInterest", "monthlyTaxes", "monthlyInsurance",
+      "monthlyDues", "monthlyUpkeep", "monthlyOther", "monthlyReplacement",
+      "extraPrep", "extraCredits", "extraOther", "savings", "marginalPercent"
+    ]);
+    if (s.marginalPercent >= 100) {
+      throw new RangeError("marginalPercent must be less than 100.");
+    }
+    const offerMissing = s.springPrice == null ||
+      (typeof s.springPrice === "string" && s.springPrice.trim() === "");
+    if (!offerMissing) amounts(s, ["springPrice"]);
+
+    const monthlyNetCost = s.monthlyInterest + s.monthlyTaxes + s.monthlyInsurance +
+      s.monthlyDues + s.monthlyUpkeep + s.monthlyOther - s.monthlyReplacement;
+    const holdingCost = monthlyNetCost * s.months;
+    const fixedNetCost = s.extraPrep + s.extraCredits + s.extraOther - s.savings;
+    const waitingCost = holdingCost + fixedNetCost;
+    const retainedShare = (100 - s.marginalPercent) / 100;
+    const breakEvenPrice = s.winterPrice + waitingCost / retainedShare;
+    const priceChange = offerMissing ? null : s.springPrice - s.winterPrice;
+    const saleAdvantage = offerMissing ? null : priceChange * retainedShare - waitingCost;
+
+    return results({monthlyNetCost, holdingCost, fixedNetCost, waitingCost,
+      breakEvenPrice, priceChange, saleAdvantage});
+  }
+
+  function netClosingChange(nowClosing, waitClosing, nowCredit, waitCredit) {
+    return (waitClosing - waitCredit) - (nowClosing - nowCredit);
+  }
+
+  function buyer(inputs) {
+    const b = amounts(inputs, [
+      "nowPrice", "waitPrice", "nowClosing", "waitClosing", "nowCredit", "waitCredit",
+      "months", "monthlyWaitHousing", "monthlyOwnCost"
+    ]);
+    const priceChange = b.waitPrice - b.nowPrice;
+    const closingChange = netClosingChange(b.nowClosing, b.waitClosing, b.nowCredit, b.waitCredit);
+    const interimChange = b.months * (b.monthlyWaitHousing - b.monthlyOwnCost);
+    const waitPremium = priceChange + closingChange + interimChange;
+
+    return results({priceChange, closingChange, interimChange, waitPremium});
+  }
+
+  function both(inputs) {
+    const b = amounts(inputs, [
+      "nextNowPrice", "nextWaitPrice", "nextNowClosing", "nextWaitClosing",
+      "nextNowCredit", "nextWaitCredit"
+    ]);
+    const sale = seller(b.seller);
+    const nextPriceChange = b.nextWaitPrice - b.nextNowPrice;
+    const nextClosingChange = netClosingChange(b.nextNowClosing, b.nextWaitClosing,
+      b.nextNowCredit, b.nextWaitCredit);
+    // The seller comparison already includes the housing expense between closings.
+    const nextPremium = nextPriceChange + nextClosingChange;
+    const retainedShare = (100 - b.seller.marginalPercent) / 100;
+    const combinedBreakEvenPrice = b.seller.winterPrice + (sale.waitingCost + nextPremium) / retainedShare;
+    const combinedAdvantage = sale.saleAdvantage === null ? null : sale.saleAdvantage - nextPremium;
+
+    return results({saleAdvantage: sale.saleAdvantage, nextPriceChange, nextClosingChange,
+      nextPremium, combinedAdvantage, combinedBreakEvenPrice});
+  }
+
+  const api = Object.freeze({seller, buyer, both});
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof window !== "undefined") window.CookCountyCalculator = api;
+})();
+</script><script>"use strict";
+const $ = id => document.getElementById(id);
+const modeNames = {seller:"Selling", buyer:"Buying", both:"Selling & buying"};
+const fmt = new Intl.NumberFormat("en-US", {style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2});
+const money = value => fmt.format(Math.abs(value) < 0.005 ? 0 : value);
+const whole = value => Number.isInteger(value) ? new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(value) : money(value);
+const example = {
+  earlierDate:"2027-01-12",laterDate:"2027-05-12",
+  months:4,winterPrice:500000,springPrice:510000,marginalPercent:5,
+  monthlyInterest:1200,monthlyTaxes:500,monthlyInsurance:100,monthlyDues:0,monthlyOther:200,monthlyUpkeep:300,monthlyReplacement:500,
+  extraPrep:0,extraCredits:0,extraOther:0,savings:0,
+  nowPrice:500000,waitPrice:505000,nowClosing:6000,waitClosing:6000,nowCredit:0,waitCredit:0,monthlyWaitHousing:1600,monthlyOwnCost:1900
+};
+const purchaseKeys = ["nowPrice","waitPrice","nowClosing","waitClosing","nowCredit","waitCredit"];
+const next = key => "next" + key[0].toUpperCase() + key.slice(1);
+for(const key of purchaseKeys) example[next(key)] = example[key];
+// Video specifies the price change. Both example prices are editable illustrations.
+const store = {example:{...example},personal:{}};
+let mode="seller",dataset="example",active=[];
+const F=(id,title,unit="$",required=false,help="")=>({id,title,unit,required,help});
+const months=F("months","Months between the two closing dates","mo",true,"Partial months are fine.");
+const carry=[
+  F("monthlyInterest","Mortgage interest"),F("monthlyTaxes","Cook County property taxes"),
+  F("monthlyInsurance","Insurance", "$",false,"Include mortgage insurance if due."),F("monthlyDues","Association dues"),
+  F("monthlyOther","Utilities and other monthly bills"),F("monthlyUpkeep","Maintenance and upkeep"),
+  F("monthlyReplacement","Subtract housing costs avoided by waiting","$",false,"Use rent for temporary housing or the ownership costs of your next home if you would buy it earlier. Count each expense once.")
+];
+const costGroups=[
+  ["What you carry each month","Use average interest over the hold. Principal paid reduces the loan balance. If you use full payments in a cash budget, also use the payoff for each date. Enter the tax and insurance expense once. Reconcile paid bills, the closing proration and any escrow balance.",carry],
+  ["How long would you wait?","Use the time between your two expected closing dates.",[months]],
+  ["What changes just once?","Enter only the difference. If an earlier sale needs the same repair, leave it out. Put costs avoided by waiting under savings. Include any extra storage or overlap once.",[
+    F("extraPrep","Getting the home ready and moving","$",false,"Extra painting, repairs, deep cleaning, staging or moving costs for the later sale. Enter only the difference; work you would pay for either way cancels out."),F("extraCredits","Extra credits you give the buyer"),F("extraOther","Other extra one-time costs"),F("savings","Subtract one-time savings from waiting")
+  ]],
+  ["Test your spring sale price","Use your own negotiated, price-linked costs. Keep flat charges in the one-time section.",[
+    F("winterPrice","Earlier sale price","$",true),F("marginalPercent","Selling costs per extra sale dollar","%",true,"Enter zero if all your costs are flat. The 5% in the example is illustrative."),
+    F("springPrice","Spring offer to test","$",false,"Optional. Leave blank to see only your break-even price.")
+  ]]
+];
+function purchaseGroup(side, linked){
+  const early=side==="now", name=early?"earlier":"later";
+  const key = suffix => linked?next(side+suffix):side+suffix;
+  return [linked?"Your "+name+" purchase":"Buy "+(early?"now":"later"),
+    "Use buyer closing fees and costs. Leave out down payments, principal payments and escrow deposits.",[
+    F(key("Price"),"Purchase price","$",true),F(key("Closing"),"Buyer closing fees and costs"),F(key("Credit"),"Subtract credits you receive")]];
+}
+const buyerCarry=["Housing between the closings","Compare rent and bills while waiting with interest, taxes, insurance, dues, utilities and upkeep if you bought earlier. Exclude loan principal.",[
+  months,F("monthlyWaitHousing","Monthly housing expense while waiting"),F("monthlyOwnCost","Monthly ownership expense if you buy now")]];
+function create(tag,cls,content){
+  const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el;
+}
+function makeDateFields() {
+  const section=create("section","group");
+  section.append(create("h2","","Your two expected closings"),
+    create("p","note","Compare both plans through the later date. Enter both dates to calculate the interval, or leave both blank and enter months below."));
+  for (const [id,title] of [["earlierDate","Earlier closing date"],["laterDate","Later closing date"]]) {
+    const row=create("div","field"), label=create("label","",title), input=create("input");
+    input.id=id; input.type="date"; label.htmlFor=id;
+    input.value=store[dataset][id] || "";
+    input.addEventListener("input",()=>{
+      store[dataset][id]=input.value;
+      recalculate();
+    });
+    row.append(label,input); section.append(row);
+  }
+  const feedback=create("p","note"); feedback.id="date-feedback"; section.append(feedback);
+  return section;
+}
+function updateComparisonDates() {
+  const start=$("earlierDate").value, end=$("laterDate").value, field=$("months");
+  const hint=$("date-feedback");
+  field.readOnly=Boolean(start && end);
+  if (!(start && end) || end<start) {
+    const error=end && start ? "The later closing must be on or after the earlier closing." :
+      start || end ? "Enter both dates or leave both date fields blank." : "";
+    hint.textContent=error;
+    field.value=store[dataset].months ?? "";
+    return error;
+  }
+  const a=new Date(start+"T00:00:00Z"), b=new Date(end+"T00:00:00Z");
+  const anniversary=(n)=>{
+    const date=new Date(a);
+    date.setUTCDate(1); date.setUTCMonth(date.getUTCMonth()+n+1); date.setUTCDate(0);
+    date.setUTCDate(Math.min(a.getUTCDate(),date.getUTCDate()));
+    return date;
+  };
+  let full=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();
+  if(anniversary(full)>b) full--;
+  const last=anniversary(full), nextMonth=anniversary(full+1);
+  const interval=full+(b-last)/(nextMonth-last);
+  store[dataset].computedMonths=interval;
+  field.value=String(Number(interval.toFixed(6)));
+  hint.textContent="Calendar months plus the fraction of the final month. Your actual daily payoff and tax proration come from the closing estimates.";
+  return "";
+}
+function makeField(f){
+  const row=create("div","field"),label=create("label","",f.title),wrap=create("div","amount"),input=create("input"),err=create("div","field-error");
+  label.htmlFor=f.id;
+  if(f.help){const small=create("small","",f.help);label.append(small);}
+  wrap.append(create("span","",f.unit));wrap.firstChild.setAttribute("aria-hidden","true");
+  input.id=f.id;input.type="text";input.inputMode="decimal";input.autocomplete="off";input.spellcheck=false;
+  input.value=store[dataset][f.id]??"";input.placeholder=f.required?"Required":f.id==="springPrice"?"Optional":"0";
+  if(f.required)input.setAttribute("aria-required","true");
+  input.setAttribute("aria-label",f.title+" ("+(f.unit==="$"?"dollars":f.unit==="mo"?"months":"percent")+")");
+  err.id=f.id+"-error";input.setAttribute("aria-describedby",err.id);
+  input.addEventListener("input",()=>{store[dataset][f.id]=input.value;recalculate();});
+  wrap.append(input);row.append(label,wrap,err);return row;
+}
+function render(){
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
+  document.querySelectorAll("[data-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===dataset)));
+  const groups=mode==="buyer"?[purchaseGroup("now",false),purchaseGroup("wait",false),buyerCarry]:[...costGroups];
+  if(mode==="both")groups.push(purchaseGroup("now",true),purchaseGroup("wait",true));
+  $("cue").textContent=mode==="buyer"?"Purchase comparison":mode==="both"?"Sale and next purchase":"Sale comparison";
+  const intro=dataset==="example"?(mode==="buyer"?"Chicago Luxe Group calculation. These purchase and housing figures are a separate hypothetical buyer example.":mode==="both"?"Chicago Luxe Group calculation. Start from the hypothetical $510,000 spring sale with zero seller credit. The next home costs $5,000 more, with equal fees and comparable financing.":"Chicago Luxe Group calculation. In this hypothetical four-month example, compare a $500,000 winter closing with a spring offer. Change any assumption to test your own scenario."):"Use estimates for the same two closing dates. Required fields are marked. Other blank costs count as zero.";
+  $("instructions").textContent=intro+(dataset==="personal"?" Your entries stay in this tab. Print a copy before closing.":" Select My numbers for a blank comparison.");
+  const host=$("inputs");host.replaceChildren();active=[];
+  host.append(makeDateFields());
+  for(const [title,note,fields] of groups){
+    const section=create("section","group");section.append(create("h2","",title),create("p","note",note));
+    for(const f of fields){active.push(f);section.append(makeField(f));}
+    if(fields===carry){const ledger=create("p","carry-total");ledger.id="month-ledger";section.append(ledger);}
+    host.append(section);
+  }
+  recalculate();
+}
+function parse(f){
+  const val=$(f.id).value.trim();
+  if(!val)return {value:f.id==="springPrice"?null:0,missing:f.required};
+  if(!/^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)$/.test(val))return {err:"Enter a positive number or zero."};
+  const value=Number(val.replaceAll(",",""));
+  if(!Number.isFinite(value)||value>Number.MAX_SAFE_INTEGER/100)return {err:"Enter a smaller number."};
+  if(f.id==="marginalPercent"&&value>=100)return {err:"Enter a percentage below 100."};
+  return {value};
+}
+function result(label,amount,detail,rows=[]){
+  $("hero-label").textContent=label;$("hero-number").textContent=amount;$("hero-detail").textContent=detail;
+  const lines=$("result-lines");lines.replaceChildren();
+  for(const [name,value] of rows){
+    const line=create("div");line.append(create("dt","",name),create("dd","",value));lines.append(line);
+  }
+}
+const outcome=(n,positive,negative)=>Math.abs(n)<.005?"Both dates break even":n>0?positive:negative;
+function recalculate(){
+  const values={},missing=[],errors=[];
+  const dateError=updateComparisonDates();
+  for(const f of active){
+    const parsed=parse(f);values[f.id]=parsed.value;
+    $(f.id+"-error").textContent=parsed.err||"";$(f.id).setAttribute("aria-invalid",String(Boolean(parsed.err)));
+    if(parsed.err)errors.push(f.title);else if(parsed.missing)missing.push(f.title);
+  }
+  if(dateError) errors.push(dateError);
+  if (!dateError && $("months").readOnly) {
+    values.months = store[dataset].computedMonths;
+    const i = missing.indexOf(months.title);
+    if (i >= 0) missing.splice(i,1);
+  }
+  const ledger=$("month-ledger");
+  if(ledger){
+    if(carry.some(f=>values[f.id]===undefined))ledger.textContent="Check the monthly amounts to see your total.";
+    else{
+      const gross=carry.slice(0,-1).reduce((sum,f)=>sum+values[f.id],0), avoided=values.monthlyReplacement;
+      ledger.textContent= dataset==="personal"&&carry.every(f=>!$(f.id).value.trim())?"Enter your monthly bills to see what waiting adds or saves.":whole(gross)+" in bills − "+whole(avoided)+" avoided = "+whole(gross-avoided)+" per month";
+    }
+  }
+  $("result-mode").textContent=modeNames[mode]+" · "+(dataset==="example"?"Worked example":"My numbers");
+  if(errors.length||missing.length){result(errors.length?"Check your entries":"Complete your comparison","…",(errors.length?"Check: ":"Still needed: ")+(errors.length?errors:missing).join(", ")+".");return;}
+  const engine=window.CookCountyCalculator;
+  if(mode==="buyer"){
+    const b=engine.buyer(values);
+    result(outcome(b.waitPremium,"Waiting costs more","Waiting costs less"),money(Math.abs(b.waitPremium)),
+      "Compared through the later closing date. This assumes comparable financing after that date.",
+      [["Purchase price change",money(b.priceChange)],["Change in fees after credits",money(b.closingChange)],["Housing difference during the wait",money(b.interimChange)]]);
+    return;
+  }
+  const s=engine.seller(values);
+  const saleLabel= s.saleAdvantage===null?"Offer to test":outcome(s.saleAdvantage,"Spring sale leaves you more","Spring sale leaves you less");
+  const saleValue=s.saleAdvantage===null?"Optional":money(Math.abs(s.saleAdvantage));
+  if(mode==="seller"){
+    result("Spring sale price to break even",money(Math.max(0,s.breakEvenPrice)),s.breakEvenPrice<0?"Your modeled savings already outweigh the earlier sale proceeds, even at a zero spring price.":"The spring price that covers your added costs after savings and price-linked selling fees.",
+      [["Net cost of waiting",money(s.waitingCost)],["Price change needed to break even",money(s.breakEvenPrice-values.winterPrice)],["Net cost per month",money(s.monthlyNetCost)],["Cost over the hold",money(s.holdingCost)],["One-time cost after savings",money(s.fixedNetCost)],[saleLabel,saleValue]]);
+    return;
+  }
+  const b=engine.both({...values,seller:values});
+  const detail="Housing between closings is counted once. The comparison assumes comparable financing after the later closing.";
+  const threshold=money(Math.max(0,b.combinedBreakEvenPrice));
+  result(b.combinedAdvantage===null?"Spring price to cover the whole move":outcome(b.combinedAdvantage,"Waiting leaves you ahead","Waiting leaves you behind"),
+    b.combinedAdvantage===null?threshold:money(Math.abs(b.combinedAdvantage)),detail,
+    [[saleLabel,saleValue],["Next-home price change",money(b.nextPriceChange)],["Change in buyer fees after credits",money(b.nextClosingChange)],["Spring price to cover both moves",threshold]]);
+}
+for(const b of document.querySelectorAll("[data-mode]"))b.onclick=()=>{mode=b.dataset.mode;render();};
+for(const b of document.querySelectorAll("[data-set]"))b.onclick=()=>{dataset=b.dataset.set;render();};
+$("print").onclick=()=>window.print();render();
+
+</script><script>"use strict";
+{
+  const panel = $("payment-panel");
+  const result = $("payment-result");
+  const fields = [...panel.querySelectorAll("input")];
+  const loanInputs = {
+    example: ["30", "100000", "6.5", "101000", "6"],
+    personal: ["", "", "", "", ""]
+  };
+
+  function monthlyPayment(balance, rate, months) {
+    const monthlyRate = rate / 1200;
+    if (monthlyRate === 0) return balance / months;
+    return balance * monthlyRate / -Math.expm1(-months * Math.log1p(monthlyRate));
+  }
+
+  function updatePayment() {
+    if (panel.hidden || !panel.open) return;
+    const now = parse({id: "nowPrice", required: true});
+    const later = parse({id: "waitPrice", required: true});
+    if (now.missing || later.missing || now.err || later.err || !now.value || !later.value) {
+      result.textContent = "Enter a valid purchase price for both scenarios above.";
+      return;
+    }
+    if (fields.some(field => field.value === "" || !field.validity.valid)) {
+      result.textContent = "Enter a term, down payments and rates. Use zero for a $0 down payment or a 0% rate.";
+      return;
+    }
+    const [years, nowDown, nowRate, laterDown, laterRate] = fields.map(field => field.valueAsNumber);
+    if (nowDown > now.value || laterDown > later.value) {
+      result.textContent = "Each down payment must be at or below its purchase price.";
+      return;
+    }
+    const earlyPayment = monthlyPayment(now.value - nowDown, nowRate, years * 12);
+    const latePayment = monthlyPayment(later.value - laterDown, laterRate, years * 12);
+    const change = latePayment - earlyPayment;
+    const direction = change > 0 ? "higher" : "lower";
+    const difference = Math.abs(change) < 0.005 ? "Same estimated payment." :
+      "The later payment is " + money(Math.abs(change)) + " " + direction + " per month.";
+    result.textContent = "Now " + money(earlyPayment) + "/mo. Later " + money(latePayment) + "/mo. " + difference;
+  }
+
+  function updatePanel() {
+    panel.hidden = mode !== "buyer";
+    $("payment-example-note").hidden = dataset !== "example";
+    fields.forEach((field, index) => field.value = loanInputs[dataset][index]);
+    updatePayment();
+  }
+
+  document.addEventListener("click", event => {
+    if (event.target.matches("button[data-mode],button[data-set]")) updatePanel();
+  });
+  document.addEventListener("input", event => {
+    if (event.target.id === "nowPrice" || event.target.id === "waitPrice") updatePayment();
+  });
+  panel.addEventListener("input", () => {
+    loanInputs[dataset] = fields.map(field => field.value);
+    updatePayment();
+  });
+  panel.addEventListener("toggle", updatePayment);
+  updatePanel();
+}
+</script>
+</body></html>
